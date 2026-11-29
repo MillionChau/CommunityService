@@ -11,5 +11,8 @@ namespace Community.Application.Interfaces
 
         /// <summary>Tiện ích: người dùng hiện tại có phải Admin không.</summary>
         bool IsAdmin { get; }
+
+        /// <summary>Tiện ích: người dùng hiện tại có phải Admin hoặc Moderator không.</summary>
+        bool IsModeratorOrAdmin => IsAdmin || string.Equals(Role, "Moderator", StringComparison.OrdinalIgnoreCase);
     }
 }

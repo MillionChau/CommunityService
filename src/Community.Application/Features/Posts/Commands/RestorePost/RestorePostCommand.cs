@@ -48,7 +48,7 @@ public class RestorePostCommandHandler : IRequestHandler<RestorePostCommand, Res
 
     public async Task<ResponseModel<bool>> Handle(RestorePostCommand request, CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAuthenticated || !_currentUser.IsAdmin)
+        if (!_currentUser.IsAuthenticated || (!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
             throw new ForbiddenException("Only administrators can restore posts.");
 
         var post = await _postRepository.GetByIdAsync(request.Id, cancellationToken);

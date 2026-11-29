@@ -39,7 +39,7 @@ public class GetPendingCommentReportsQueryHandler
     public async Task<ResponseModel<PagedResponse<CommentReportDto>>> Handle(
         GetPendingCommentReportsQuery request, CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAdmin)
+        if ((!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
             throw new UnauthorizedAccessException("Only administrators can view pending reports.");
 
         var query = _commentReportRepository

@@ -53,8 +53,8 @@ public class GetAdminCommentsQueryHandler : IRequestHandler<GetAdminCommentsQuer
     public async Task<ResponseModel<PagedResponse<CommentDto>>> Handle(GetAdminCommentsQuery request,
         CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAuthenticated || !_currentUser.IsAdmin)
-            throw new ForbiddenException("Only administrators can access admin comments management.");
+        if (!_currentUser.IsAuthenticated || (!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
+            throw new ForbiddenException("Only administrators or moderators can access admin comments management.");
 
         var query = _commentRepository.GetByExpression(cancellationToken: cancellationToken);
 
