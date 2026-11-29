@@ -31,8 +31,8 @@ public class ReviewPostReportCommandValidator : AbstractValidator<ReviewPostRepo
 
 /// <summary>
 /// Admin duyệt/từ chối báo cáo bài viết (UC-23, màn hình "Hàng chờ duyệt nội dung").
-/// - Approve = true: report → Resolved (Approved), bài viết bị ẩn (Status = Hidden).
-/// - Approve = false: report → Resolved (Rejected), bài viết giữ nguyên.
+/// - Approve = true: report -> Resolved (Approved), bài viết bị ẩn (Status = Hidden).
+/// - Approve = false: report -> Resolved (Rejected), bài viết giữ nguyên.
 /// Mọi thay đổi báo cáo + bài viết commit trong MỘT transaction (IUnitOfWork.SaveAsync).
 /// </summary>
 public class ReviewPostReportCommandHandler : IRequestHandler<ReviewPostReportCommand, ResponseModel<bool>>
@@ -78,7 +78,7 @@ public class ReviewPostReportCommandHandler : IRequestHandler<ReviewPostReportCo
 
         Post? violatingPost = null;
 
-        // Duyệt báo cáo → ẩn bài viết vi phạm (SRS: "ẩn nội dung vi phạm")
+        // Duyệt báo cáo -> ẩn bài viết vi phạm (SRS: "ẩn nội dung vi phạm")
         if (request.Approve)
         {
             violatingPost = await _postRepository.GetByIdAsync(report.PostId, cancellationToken);
@@ -110,8 +110,8 @@ public class ReviewPostReportCommandHandler : IRequestHandler<ReviewPostReportCo
             RecipientId = report.ReporterId,
             Type = request.Approve ? NotificationTypes.PostHidden : NotificationTypes.ReportReviewed,
             Content = request.Approve
-                ? $"Báo cáo của bạn về bài viết đã được chấp nhận — bài viết đã bị ẩn."
-                : "Báo cáo của bạn đã được xem xét — bài viết không vi phạm.",
+                ? $"Báo cáo của bạn về bài viết đã được chấp nhận - bài viết đã bị ẩn."
+                : "Báo cáo của bạn đã được xem xét - bài viết không vi phạm.",
             LinkUrl = $"/posts/{report.PostId}",
             RelatedEntityId = report.Id,
             RelatedPostId = report.PostId,

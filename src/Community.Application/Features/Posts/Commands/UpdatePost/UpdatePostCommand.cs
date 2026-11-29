@@ -78,7 +78,7 @@ public class UpdatePostCommandHandler : IRequestHandler<UpdatePostCommand, Respo
         await _postRepository.UpdateAsync(post, cancellationToken);
         await _unitOfWork.SaveAsync(cancellationToken);
 
-        // Realtime: nội dung bài vừa đổi — client đang mở bài này sẽ cập nhật ngay
+        // Realtime: nội dung bài vừa đổi - client đang mở bài này sẽ cập nhật ngay
         await _notifier.NotifyPostAsync(post.Id, "post-updated", new
         {
             postId = post.Id,

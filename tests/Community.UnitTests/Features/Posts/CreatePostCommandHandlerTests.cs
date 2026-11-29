@@ -10,7 +10,7 @@ namespace Community.UnitTests.Features.Posts;
 
 /// <summary>
 /// Unit test UC-15 / FR-15 (đăng bài viết): auth bắt buộc, AuthorId từ JWT,
-/// kiểm duyệt AI (pass → Published, vi phạm → Hidden), counters init, realtime broadcast.
+/// kiểm duyệt AI (pass -> Published, vi phạm -> Hidden), counters init, realtime broadcast.
 /// </summary>
 public class CreatePostCommandHandlerTests
 {
@@ -46,7 +46,7 @@ public class CreatePostCommandHandlerTests
     [Fact]
     public async Task Handle_WhenContentViolatesModeration_ShouldCreateHiddenPost()
     {
-        // Arrange — nội dung toxic → bài vẫn được tạo nhưng ẩn chờ Admin (SRS: độ an toàn)
+        // Arrange - nội dung toxic -> bài vẫn được tạo nhưng ẩn chờ Admin (SRS: độ an toàn)
         _f.LoginAs(Guid.NewGuid(), "alice");
         _f.Moderation.Setup(m => m.CheckAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ModerationResult { IsValid = false, Toxicity = "toxic", QualityScore = 10 });
@@ -96,7 +96,7 @@ public class CreatePostCommandHandlerTests
     [Fact]
     public async Task Handle_WhenNotAuthenticated_ShouldThrowUnauthorized()
     {
-        // Arrange — Guest không được đăng bài
+        // Arrange - Guest không được đăng bài
         _f.Logout();
         var handler = new CreatePostCommandHandler(
             _f.PostRepository.Object, _f.UnitOfWork.Object, _f.CurrentUser.Object,
@@ -112,7 +112,7 @@ public class CreatePostCommandHandlerTests
     [Fact]
     public async Task Handle_ShouldUseJwtAuthorId_IgnoringBodyAuthorId()
     {
-        // Arrange — AuthorId trong body phải bị bỏ qua (chống đăng bài hộ)
+        // Arrange - AuthorId trong body phải bị bỏ qua (chống đăng bài hộ)
         var jwtUserId = Guid.NewGuid();
         var fakeBodyAuthorId = Guid.NewGuid();
         _f.LoginAs(jwtUserId, "alice");
@@ -124,7 +124,7 @@ public class CreatePostCommandHandlerTests
         // Act
         await handler.Handle(new CreatePostCommand { Content = "test", AuthorId = fakeBodyAuthorId }, CancellationToken.None);
 
-        // Assert — bài viết phải thuộc jwtUserId, KHÔNG phải body
+        // Assert - bài viết phải thuộc jwtUserId, KHÔNG phải body
         _f.PostRepository.Verify(r => r.AddAsync(It.Is<Post>(p =>
             p.AuthorId == jwtUserId && p.AuthorId != fakeBodyAuthorId), It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -141,14 +141,14 @@ public class CreatePostCommandHandlerTests
         // Act
         await handler.Handle(new CreatePostCommand { Content = "broadcast me" }, CancellationToken.None);
 
-        // Assert — realtime event cho bảng tin
+        // Assert - realtime event cho bảng tin
         _f.Notifier.Verify(n => n.NotifyFeedAsync("post-created", It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
     public async Task Handle_WhenModerationThrows_ShouldPropagate()
     {
-        // Arrange — QualityService chết → exception phải bubble up (không nuốt âm thầm)
+        // Arrange - QualityService chết -> exception phải bubble up (không nuốt âm thầm)
         _f.LoginAs(Guid.NewGuid(), "alice");
         _f.Moderation.Setup(m => m.CheckAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new HttpRequestException("QualityService unavailable"));

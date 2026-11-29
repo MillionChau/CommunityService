@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Community.Domain.Entities
 {
     /// <summary>
-    /// Bình luận (FR-24 → FR-28), hỗ trợ reply lồng nhau qua ParentCommentId.
+    /// Bình luận (FR-24 -> FR-28), hỗ trợ reply lồng nhau qua ParentCommentId.
     /// Trạng thái theo enum ContentStatus: Draft = 0, Published = 1, Hidden = 2, Deleted = 3.
     /// </summary>
     [Table("Comments")]

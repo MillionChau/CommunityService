@@ -12,7 +12,7 @@ namespace Community.API.Controllers;
 public class TechZonesController : ApiControllerBase
 {
     /// <summary>
-    /// Khám phá danh mục TechZone (UC-14): lấy danh sách các Zone đang kích hoạt — công khai cho khách.
+    /// Khám phá danh mục TechZone (UC-14): lấy danh sách các Zone đang kích hoạt - công khai cho khách.
     /// </summary>
     [HttpGet]
     [AllowAnonymous]
@@ -23,7 +23,7 @@ public class TechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xem chi tiết TechZone theo slug (UC-14) — công khai cho khách.
+    /// Xem chi tiết TechZone theo slug (UC-14) - công khai cho khách.
     /// </summary>
     [HttpGet("{slug}")]
     [AllowAnonymous]

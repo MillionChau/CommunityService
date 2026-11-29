@@ -99,7 +99,7 @@ public class CreatePostReportCommandHandler : IRequestHandler<CreatePostReportCo
         await _unitOfWork.SaveAsync(cancellationToken);
 
         // ===== Đẩy báo cáo vào hàng chờ duyệt của Admin (UC-23 + Notification Service) =====
-        // RecipientId = Guid.Empty là cờ "cho toàn bộ Admin" — NotificationService broadcast
+        // RecipientId = Guid.Empty là cờ "cho toàn bộ Admin" - NotificationService broadcast
         // PendingReport vào group "admins" và phục vụ qua GET /api/admin/notifications/pending-reports
         await _notificationClient.SendAsync(new NotificationOutbound
         {

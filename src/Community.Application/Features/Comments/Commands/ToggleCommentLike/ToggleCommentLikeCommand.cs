@@ -91,7 +91,7 @@ public class ToggleCommentLikeCommandHandler : IRequestHandler<ToggleCommentLike
                 new { commentId = comment.Id, isLiked, likesCount = result.LikesCount }, cancellationToken);
         }
 
-        // Thông báo cho tác giả bình luận khi được like (FR-28) — bỏ qua like lại của chính tác giả
+        // Thông báo cho tác giả bình luận khi được like (FR-28) - bỏ qua like lại của chính tác giả
         if (isLiked && comment.AuthorId is { } commentAuthorId && commentAuthorId != userId)
         {
             await _notificationClient.SendAsync(new NotificationOutbound

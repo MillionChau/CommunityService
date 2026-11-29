@@ -20,7 +20,7 @@ public record NotificationOutbound
 }
 
 /// <summary>
-/// Mã loại thông báo — mirror của Notification.Domain.Enums.NotificationType
+/// Mã loại thông báo - mirror của Notification.Domain.Enums.NotificationType
 /// (không tham chiếu trực tiếp để giữ biên service).
 /// </summary>
 public static class NotificationTypes
@@ -50,6 +50,6 @@ public interface INotificationClient
 
     Task SendManyAsync(IReadOnlyList<NotificationOutbound> notifications, CancellationToken cancellationToken = default);
 
-    /// <summary>Admin đã xử lý báo cáo → gỡ khỏi hàng chờ PendingReport của NotificationService.</summary>
+    /// <summary>Admin đã xử lý báo cáo -> gỡ khỏi hàng chờ PendingReport của NotificationService.</summary>
     Task ResolvePendingReportAsync(Guid reportId, CancellationToken cancellationToken = default);
 }

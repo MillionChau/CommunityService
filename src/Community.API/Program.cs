@@ -18,7 +18,7 @@ builder.Services.AddSwaggerGen();
 // SignalR realtime cho bài viết/bình luận (hub tại /hubs/community)
 builder.Services.AddSignalR();
 
-// CORS — origin đọc từ cấu hình (Cors__AllowedOrigins); SignalR cần AllowCredentials
+// CORS - origin đọc từ cấu hình (Cors__AllowedOrigins); SignalR cần AllowCredentials
 const string CorsPolicy = "DevRadarCors";
 // Đọc danh sách origin từ cấu hình: Cors__AllowedOrigins="https://a.com,https://b.com"
 // (hoặc dạng mảng Cors__AllowedOrigins__0, __1...). Mặc định giữ origin dev cũ.
@@ -47,7 +47,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 
-// Cầu realtime: Application gọi IRealTimeNotifier → SignalR (IHubContext là singleton)
+// Cầu realtime: Application gọi IRealTimeNotifier -> SignalR (IHubContext là singleton)
 builder.Services.AddSingleton<IRealTimeNotifier, SignalRNotifier>();
 
 // Chạy HTTP nội bộ sau Nginx / Cloudflare Tunnel: tin X-Forwarded-* (chỉ trong mạng Docker nội bộ)
@@ -79,7 +79,7 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger
 
 app.UseCors(CorsPolicy);
 
-// TLS được terminate ở Cloudflare/Nginx → mặc định KHÔNG redirect HTTPS trong container.
+// TLS được terminate ở Cloudflare/Nginx -> mặc định KHÔNG redirect HTTPS trong container.
 // Bật lại bằng HttpsRedirection__Enabled=true nếu service tự phục vụ HTTPS.
 if (app.Configuration.GetValue("HttpsRedirection:Enabled", false))
 {

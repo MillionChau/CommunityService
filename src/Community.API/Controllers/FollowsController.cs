@@ -13,7 +13,7 @@ namespace Community.API.Controllers;
 [Route("api/[controller]")]
 public class FollowsController : ApiControllerBase
 {
-    /// <summary>Theo dõi hoặc bỏ theo dõi tác giả (UC-30) — cần đăng nhập.</summary>
+    /// <summary>Theo dõi hoặc bỏ theo dõi tác giả (UC-30) - cần đăng nhập.</summary>
     [HttpPost("{targetUserId:guid}")]
     [Authorize]
     public async Task<ActionResult<ResponseModel<ToggleFollowResult>>> ToggleFollow(
@@ -23,7 +23,7 @@ public class FollowsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Lấy danh sách người đang theo dõi tác giả (Followers) (UC-30) — công khai.</summary>
+    /// <summary>Lấy danh sách người đang theo dõi tác giả (Followers) (UC-30) - công khai.</summary>
     [HttpGet("{userId:guid}/followers")]
     [AllowAnonymous]
     public async Task<ActionResult<ResponseModel<PagedResponse<UserFollowDto>>>> GetFollowers(
@@ -33,7 +33,7 @@ public class FollowsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Lấy danh sách tác giả mà người dùng đang theo dõi (Following) (UC-30) — công khai.</summary>
+    /// <summary>Lấy danh sách tác giả mà người dùng đang theo dõi (Following) (UC-30) - công khai.</summary>
     [HttpGet("{userId:guid}/following")]
     [AllowAnonymous]
     public async Task<ActionResult<ResponseModel<PagedResponse<UserFollowDto>>>> GetFollowing(

@@ -47,7 +47,7 @@ public class GetPostsQueryValidator : AbstractValidator<GetPostsQuery>
 }
 
 /// <summary>
-/// Xem bảng tin cộng đồng có phân trang/tìm kiếm/lọc (FR-10 → FR-13 / UC-10 → UC-14).
+/// Xem bảng tin cộng đồng có phân trang/tìm kiếm/lọc (FR-10 -> FR-13 / UC-10 -> UC-14).
 /// Hỗ trợ lọc theo TechZone, Tag công nghệ, và thuật toán xếp hạng Dev-Rank (SortBy = relevant | trending | latest).
 /// </summary>
 public class GetPostsQueryHandler : IRequestHandler<GetPostsQuery, ResponseModel<PagedResponse<PostDto>>>

@@ -66,7 +66,7 @@ public class GetPostByIdQueryHandlerTests
         // Act
         var result = await BuildHandler().Handle(new GetPostByIdQuery(post.Id), CancellationToken.None);
 
-        // Assert — guest: không like/bookmark flags, nhưng data bài đầy đủ
+        // Assert - guest: không like/bookmark flags, nhưng data bài đầy đủ
         Assert.True(result.IsSuccess);
         Assert.Equal(post.Id, result.Data!.Id);
         Assert.Equal(post.Content, result.Data.Content);
@@ -77,7 +77,7 @@ public class GetPostByIdQueryHandlerTests
     [Fact]
     public async Task Handle_AsLoggedInViewer_ShouldFillViewerFlags()
     {
-        // Arrange — viewer đã like bài này nhưng chưa bookmark
+        // Arrange - viewer đã like bài này nhưng chưa bookmark
         var viewerId = Guid.NewGuid();
         var post = TestFixture.CreatePost(status: (int)ContentStatus.Published);
         _f.PostRepository.Setup(r => r.GetByIdAsync(post.Id, It.IsAny<CancellationToken>())).ReturnsAsync(post);
@@ -101,7 +101,7 @@ public class GetPostByIdQueryHandlerTests
     [Fact]
     public async Task Handle_ShouldMapAllCounters()
     {
-        // Arrange — counters phải map đầy đủ vào DTO
+        // Arrange - counters phải map đầy đủ vào DTO
         var post = TestFixture.CreatePost(status: (int)ContentStatus.Published);
         post.LikesCount = 12;
         post.CommentsCount = 34;
@@ -125,7 +125,7 @@ public class GetPostByIdQueryHandlerTests
     [Fact]
     public async Task Handle_WhenPostIsDraft_AndViewerIsNotAuthorNorAdmin_ShouldThrowNotFound()
     {
-        // Arrange — Người lạ không được xem bài viết đang ở trạng thái Draft
+        // Arrange - Người lạ không được xem bài viết đang ở trạng thái Draft
         var authorId = Guid.NewGuid();
         var strangerId = Guid.NewGuid();
         var draftPost = TestFixture.CreatePost(authorId: authorId, status: (int)ContentStatus.Draft);
@@ -141,7 +141,7 @@ public class GetPostByIdQueryHandlerTests
     [Fact]
     public async Task Handle_WhenPostIsDraft_AndViewerIsAuthor_ShouldSucceed()
     {
-        // Arrange — Tác giả xem được bài nháp của chính mình
+        // Arrange - Tác giả xem được bài nháp của chính mình
         var authorId = Guid.NewGuid();
         var draftPost = TestFixture.CreatePost(authorId: authorId, status: (int)ContentStatus.Draft);
         _f.PostRepository.Setup(r => r.GetByIdAsync(draftPost.Id, It.IsAny<CancellationToken>())).ReturnsAsync(draftPost);
@@ -162,7 +162,7 @@ public class GetPostByIdQueryHandlerTests
     [Fact]
     public async Task Handle_WhenPostIsDraft_AndViewerIsAdmin_ShouldSucceed()
     {
-        // Arrange — Admin có quyền xem bài nháp
+        // Arrange - Admin có quyền xem bài nháp
         var authorId = Guid.NewGuid();
         var adminId = Guid.NewGuid();
         var draftPost = TestFixture.CreatePost(authorId: authorId, status: (int)ContentStatus.Draft);

@@ -42,7 +42,7 @@ public class ToggleLikeAndBookmarkHandlerTests
         // Act
         var result = await handler.Handle(new TogglePostLikeCommand(post.Id), CancellationToken.None);
 
-        // Assert — thêm like, 10 → 11, tác giả nhận thông báo PostLiked
+        // Assert - thêm like, 10 -> 11, tác giả nhận thông báo PostLiked
         Assert.True(result.IsSuccess);
         Assert.True(result.Data!.IsLiked);
         Assert.Equal(11, result.Data.LikesCount);
@@ -60,7 +60,7 @@ public class ToggleLikeAndBookmarkHandlerTests
     [Fact]
     public async Task TogglePostLike_WhenAlreadyLiked_ShouldRemoveLike_AndDecrementCounter_NoNotification()
     {
-        // Arrange — user đã like trước đó → lần này là unlike
+        // Arrange - user đã like trước đó -> lần này là unlike
         var userId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
         post.LikesCount = 5;
@@ -78,7 +78,7 @@ public class ToggleLikeAndBookmarkHandlerTests
         // Act
         var result = await handler.Handle(new TogglePostLikeCommand(post.Id), CancellationToken.None);
 
-        // Assert — bỏ like, 5 → 4, KHÔNG spam thông báo cho tác giả
+        // Assert - bỏ like, 5 -> 4, KHÔNG spam thông báo cho tác giả
         Assert.True(result.IsSuccess);
         Assert.False(result.Data!.IsLiked);
         Assert.Equal(4, result.Data.LikesCount);
@@ -89,7 +89,7 @@ public class ToggleLikeAndBookmarkHandlerTests
     [Fact]
     public async Task TogglePostLike_SelfLike_ShouldNotNotifySelf()
     {
-        // Arrange — tác giả like bài của chính mình
+        // Arrange - tác giả like bài của chính mình
         var authorId = Guid.NewGuid();
         var post = TestFixture.CreatePost(authorId: authorId);
         _f.LoginAs(authorId, "alice");
@@ -157,7 +157,7 @@ public class ToggleLikeAndBookmarkHandlerTests
         // Act
         await handler.Handle(new TogglePostLikeCommand(post.Id), CancellationToken.None);
 
-        // Assert — realtime cho cả feed lẫn trang chi tiết
+        // Assert - realtime cho cả feed lẫn trang chi tiết
         _f.Notifier.Verify(n => n.NotifyFeedAsync("post-like-changed", It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
         _f.Notifier.Verify(n => n.NotifyPostAsync(post.Id, "post-like-changed", It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -180,7 +180,7 @@ public class ToggleLikeAndBookmarkHandlerTests
             _f.PostRepository.Object, _f.PostBookmarkRepository.Object, _f.UnitOfWork.Object,
             _f.CurrentUser.Object, _f.Notifier.Object);
 
-        // Lần 1: chưa lưu → thêm, counter 0 → 1
+        // Lần 1: chưa lưu -> thêm, counter 0 -> 1
         _f.PostBookmarkRepository.SetupSequence(r => r.GetByPostAndUserAsync(post.Id, userId, It.IsAny<CancellationToken>()))
             .ReturnsAsync((PostBookmark?)null)
             .ReturnsAsync(savedBookmark);
@@ -189,7 +189,7 @@ public class ToggleLikeAndBookmarkHandlerTests
         Assert.True(first.Data!.IsBookmarked);
         Assert.Equal(1, first.Data.BookmarksCount);
 
-        // Lần 2: đã lưu → xóa, counter 1 → 0
+        // Lần 2: đã lưu -> xóa, counter 1 -> 0
         var second = await handler.Handle(new TogglePostBookmarkCommand(post.Id), CancellationToken.None);
         Assert.False(second.Data!.IsBookmarked);
         Assert.Equal(0, second.Data.BookmarksCount);
@@ -216,7 +216,7 @@ public class ToggleLikeAndBookmarkHandlerTests
     [Fact]
     public async Task ToggleBookmark_ShouldBroadcastToPostGroupOnly_NotFeed()
     {
-        // Arrange — bookmark là hành động riêng tư: chỉ broadcast trang chi tiết
+        // Arrange - bookmark là hành động riêng tư: chỉ broadcast trang chi tiết
         var userId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
         _f.LoginAs(userId, "bob");
@@ -259,7 +259,7 @@ public class ToggleLikeAndBookmarkHandlerTests
         // Act
         var result = await handler.Handle(new ToggleCommentLikeCommand(comment.Id), CancellationToken.None);
 
-        // Assert — 2 → 3 + thông báo cho tác giả bình luận
+        // Assert - 2 -> 3 + thông báo cho tác giả bình luận
         Assert.True(result.Data!.IsLiked);
         Assert.Equal(3, result.Data.LikesCount);
         _f.NotificationClient.Verify(c => c.SendAsync(

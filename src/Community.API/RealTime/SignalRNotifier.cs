@@ -6,7 +6,7 @@ namespace Community.API.RealTime;
 
 /// <summary>
 /// Cầu nối từ Application handlers sang SignalR: đẩy sự kiện tới các group
-/// của CommunityHub. Đăng ký singleton vì IHubContext là singleton —
+/// của CommunityHub. Đăng ký singleton vì IHubContext là singleton -
 /// Application chỉ biết IRealTimeNotifier, không phụ thuộc SignalR.
 /// </summary>
 public class SignalRNotifier : IRealTimeNotifier

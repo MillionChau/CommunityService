@@ -69,7 +69,7 @@ public class TestFixture
 
     /// <summary>
     /// Bọc danh sách thành IQueryable hỗ trợ EF async (ToListAsync/CountAsync...)
-    /// thông qua EF InMemory provider — dùng cho mock GetByExpression của repository.
+    /// thông qua EF InMemory provider - dùng cho mock GetByExpression của repository.
     /// </summary>
     public IQueryable<T> ToAsyncQueryable<T>(List<T> items) where T : class
     {

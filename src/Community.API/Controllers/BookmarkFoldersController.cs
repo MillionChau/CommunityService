@@ -37,7 +37,7 @@ public class BookmarkFoldersController : ApiControllerBase
     }
 
     /// <summary>
-    /// Cập nhật tên, mô tả, màu sắc thư mục lưu trữ bookmark (UC-21) — chỉ chủ sở hữu.
+    /// Cập nhật tên, mô tả, màu sắc thư mục lưu trữ bookmark (UC-21) - chỉ chủ sở hữu.
     /// </summary>
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<ResponseModel<bool>>> Update(
@@ -49,7 +49,7 @@ public class BookmarkFoldersController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa thư mục lưu trữ bookmark (UC-21) — các bookmark trong thư mục được giữ lại và chuyển về không phân loại.
+    /// Xóa thư mục lưu trữ bookmark (UC-21) - các bookmark trong thư mục được giữ lại và chuyển về không phân loại.
     /// </summary>
     [HttpDelete("{id:guid}")]
     public async Task<ActionResult<ResponseModel<bool>>> Delete(

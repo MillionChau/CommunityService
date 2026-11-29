@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Community.Infrastructure.Services;
 
 /// <summary>
-/// Dịch vụ kiểm duyệt nội dung thực tế — gọi HTTP POST sang QualityService (/api/v1/quality/analyze).
+/// Dịch vụ kiểm duyệt nội dung thực tế - gọi HTTP POST sang QualityService (/api/v1/quality/analyze).
 /// Cơ chế Degrade an toàn: Khi QualityService không phản hồi hoặc timeout (3s), hệ thống tự động
 /// chấp nhận bài viết tạm thời (IsValid = true, safe) để đảm bảo trải nghiệm người dùng không bị gián đoạn.
 /// </summary>

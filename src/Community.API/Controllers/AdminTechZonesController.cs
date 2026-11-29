@@ -17,7 +17,7 @@ namespace Community.API.Controllers;
 public class AdminTechZonesController : ApiControllerBase
 {
     /// <summary>
-    /// Bảng quản trị danh sách TechZone (UC-69) — phân trang, tìm kiếm theo tên/slug, lọc status.
+    /// Bảng quản trị danh sách TechZone (UC-69) - phân trang, tìm kiếm theo tên/slug, lọc status.
     /// </summary>
     [HttpGet]
     public async Task<ActionResult<ResponseModel<PagedResponse<TechZoneDto>>>> GetAll(
@@ -28,7 +28,7 @@ public class AdminTechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Tạo mới một TechZone (UC-70) — chỉ Admin.
+    /// Tạo mới một TechZone (UC-70) - chỉ Admin.
     /// </summary>
     [HttpPost]
     public async Task<ActionResult<ResponseModel<Guid>>> Create(
@@ -39,7 +39,7 @@ public class AdminTechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Cập nhật thông tin chi tiết TechZone (UC-71) — chỉ Admin.
+    /// Cập nhật thông tin chi tiết TechZone (UC-71) - chỉ Admin.
     /// </summary>
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<ResponseModel<bool>>> Update(
@@ -51,7 +51,7 @@ public class AdminTechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Bật / tắt trạng thái hoạt động của TechZone (UC-72) — chỉ Admin.
+    /// Bật / tắt trạng thái hoạt động của TechZone (UC-72) - chỉ Admin.
     /// </summary>
     [HttpPatch("{id:guid}/toggle-status")]
     public async Task<ActionResult<ResponseModel<int>>> ToggleStatus(
@@ -62,7 +62,7 @@ public class AdminTechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa TechZone khi không còn bài viết ràng buộc (UC-73) — chỉ Admin.
+    /// Xóa TechZone khi không còn bài viết ràng buộc (UC-73) - chỉ Admin.
     /// </summary>
     [HttpDelete("{id:guid}")]
     public async Task<ActionResult<ResponseModel<bool>>> Delete(
@@ -73,7 +73,7 @@ public class AdminTechZonesController : ApiControllerBase
     }
 
     /// <summary>
-    /// Cập nhật danh sách tags/công nghệ thuộc TechZone (UC-74) — chỉ Admin.
+    /// Cập nhật danh sách tags/công nghệ thuộc TechZone (UC-74) - chỉ Admin.
     /// </summary>
     [HttpPut("{id:guid}/tags")]
     public async Task<ActionResult<ResponseModel<bool>>> UpdateTags(

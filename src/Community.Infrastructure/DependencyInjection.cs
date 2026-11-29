@@ -119,7 +119,7 @@ public static class DependencyInjection
                     RoleClaimType = ClaimTypes.Role
                 };
 
-                // SignalR WebSocket không gửi được header Authorization —
+                // SignalR WebSocket không gửi được header Authorization -
                 // client truyền ?access_token=... khi kết nối tới /hubs/community
                 options.Events = new JwtBearerEvents
                 {

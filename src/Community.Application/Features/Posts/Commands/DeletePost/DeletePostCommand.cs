@@ -24,7 +24,7 @@ public class DeletePostCommandValidator : AbstractValidator<DeletePostCommand>
 }
 
 /// <summary>
-/// Xóa bài viết (FR-17 / UC-17): soft delete — đặt Status = Deleted,
+/// Xóa bài viết (FR-17 / UC-17): soft delete - đặt Status = Deleted,
 /// chỉ tác giả hoặc Admin mới được xóa.
 /// </summary>
 public class DeletePostCommandHandler : IRequestHandler<DeletePostCommand, ResponseModel<bool>>
@@ -65,7 +65,7 @@ public class DeletePostCommandHandler : IRequestHandler<DeletePostCommand, Respo
         await _postRepository.UpdateAsync(post, cancellationToken);
         await _unitOfWork.SaveAsync(cancellationToken);
 
-        // Realtime: bài bị xóa — cả feed lẫn trang chi tiết cần biết để gỡ khỏi UI
+        // Realtime: bài bị xóa - cả feed lẫn trang chi tiết cần biết để gỡ khỏi UI
         await _notifier.NotifyFeedAsync("post-deleted", new { postId = post.Id }, cancellationToken);
         await _notifier.NotifyPostAsync(post.Id, "post-deleted", new { postId = post.Id }, cancellationToken);
 

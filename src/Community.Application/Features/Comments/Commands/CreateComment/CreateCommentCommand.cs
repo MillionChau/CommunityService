@@ -204,7 +204,7 @@ public class CreateCommentCommandHandler : IRequestHandler<CreateCommentCommand,
         var actorName = _currentUser.UserName ?? "Ai đó";
         var notifications = new List<NotificationOutbound>();
 
-        // 1. Reply comment → ưu tiên thông báo cho tác giả comment cha (FR-25)
+        // 1. Reply comment -> ưu tiên thông báo cho tác giả comment cha (FR-25)
         if (request.ParentCommentId is { } parentId)
         {
             var parentComment = _commentRepository.GetByExpression(c => c.Id == parentId)
@@ -225,7 +225,7 @@ public class CreateCommentCommandHandler : IRequestHandler<CreateCommentCommand,
             }
         }
 
-        // 2. Comment bài viết → thông báo cho tác giả bài (FR-24), trừ khi chính tác giả tự bình luận
+        // 2. Comment bài viết -> thông báo cho tác giả bài (FR-24), trừ khi chính tác giả tự bình luận
         if (post.AuthorId is { } postAuthorId
             && postAuthorId != _currentUser.UserId
             && !notifications.Any(n => n.RecipientId == postAuthorId))

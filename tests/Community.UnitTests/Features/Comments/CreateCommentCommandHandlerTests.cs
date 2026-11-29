@@ -41,7 +41,7 @@ public class CreateCommentCommandHandlerTests
         var result = await BuildHandler().Handle(
             new CreateCommentCommand { PostId = post.Id, Content = "Bình luận hay quá!" }, CancellationToken.None);
 
-        // Assert — counter tăng 5 → 6, comment có AuthorId từ JWT
+        // Assert - counter tăng 5 -> 6, comment có AuthorId từ JWT
         Assert.True(result.IsSuccess);
         Assert.Equal(6, post.CommentsCount);
         _f.CommentRepository.Verify(r => r.AddAsync(It.Is<Comment>(c =>
@@ -78,7 +78,7 @@ public class CreateCommentCommandHandlerTests
     [Fact]
     public async Task Handle_CommentOnOthersPost_ShouldNotifyPostAuthor()
     {
-        // Arrange — bob comment bài của alice → alice nhận thông báo PostCommented
+        // Arrange - bob comment bài của alice -> alice nhận thông báo PostCommented
         var bobId = Guid.NewGuid();
         var aliceId = Guid.NewGuid();
         var post = TestFixture.CreatePost(authorId: aliceId);
@@ -100,7 +100,7 @@ public class CreateCommentCommandHandlerTests
     [Fact]
     public async Task Handle_SelfComment_ShouldNotNotifySelf()
     {
-        // Arrange — alice tự comment bài của alice → không có thông báo nào để gửi
+        // Arrange - alice tự comment bài của alice -> không có thông báo nào để gửi
         var aliceId = Guid.NewGuid();
         var post = TestFixture.CreatePost(authorId: aliceId);
         _f.LoginAs(aliceId, "alice");
@@ -109,7 +109,7 @@ public class CreateCommentCommandHandlerTests
         // Act
         await BuildHandler().Handle(new CreateCommentCommand { PostId = post.Id, Content = "self" }, CancellationToken.None);
 
-        // Assert — handler bỏ qua gửi khi list rỗng (không gọi SendManyAsync)
+        // Assert - handler bỏ qua gửi khi list rỗng (không gọi SendManyAsync)
         _f.NotificationClient.Verify(c => c.SendManyAsync(
             It.IsAny<IReadOnlyList<NotificationOutbound>>(),
             It.IsAny<CancellationToken>()), Times.Never);
@@ -118,7 +118,7 @@ public class CreateCommentCommandHandlerTests
     [Fact]
     public async Task Handle_ReplyToOthersComment_ShouldNotifyParentAuthor_NotPostAuthorTwice()
     {
-        // Arrange — carol reply comment của bob trong bài của alice:
+        // Arrange - carol reply comment của bob trong bài của alice:
         // bob nhận CommentReplied, alice nhận PostCommented (2 thông báo khác người)
         var bobId = Guid.NewGuid();   // author comment cha
         var aliceId = Guid.NewGuid(); // author bài viết
@@ -145,7 +145,7 @@ public class CreateCommentCommandHandlerTests
             ParentCommentId = parentComment.Id
         }, CancellationToken.None);
 
-        // Assert — 2 thông báo: CommentReplied → bob, PostCommented → alice
+        // Assert - 2 thông báo: CommentReplied -> bob, PostCommented -> alice
         _f.NotificationClient.Verify(c => c.SendManyAsync(
             It.Is<IReadOnlyList<NotificationOutbound>>(list =>
                 list.Count == 2 &&

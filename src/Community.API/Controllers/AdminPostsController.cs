@@ -16,7 +16,7 @@ namespace Community.API.Controllers;
 public class AdminPostsController : ApiControllerBase
 {
     /// <summary>
-    /// Bảng quản trị danh sách toàn bộ bài viết (UC-52) — phân trang, lọc theo status, isApproved, techzone, từ khóa.
+    /// Bảng quản trị danh sách toàn bộ bài viết (UC-52) - phân trang, lọc theo status, isApproved, techzone, từ khóa.
     /// </summary>
     [HttpGet]
     public async Task<ActionResult<ResponseModel<PagedResponse<PostDto>>>> GetAll(
@@ -37,7 +37,7 @@ public class AdminPostsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Chủ động ẩn bài viết vi phạm (UC-54) — chuyển status sang Hidden (2).
+    /// Chủ động ẩn bài viết vi phạm (UC-54) - chuyển status sang Hidden (2).
     /// </summary>
     [HttpPut("{id:guid}/hide")]
     public async Task<ActionResult<ResponseModel<bool>>> Hide(
@@ -53,7 +53,7 @@ public class AdminPostsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Khôi phục bài viết đã bị ẩn (UC-55) — chuyển status về Published (1).
+    /// Khôi phục bài viết đã bị ẩn (UC-55) - chuyển status về Published (1).
     /// </summary>
     [HttpPut("{id:guid}/restore")]
     public async Task<ActionResult<ResponseModel<bool>>> Restore(Guid id, CancellationToken cancellationToken)
@@ -63,7 +63,7 @@ public class AdminPostsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa bài viết vi phạm (UC-56) — xóa bài viết khỏi hệ thống (chỉ Admin).
+    /// Xóa bài viết vi phạm (UC-56) - xóa bài viết khỏi hệ thống (chỉ Admin).
     /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Roles = "Admin")]
