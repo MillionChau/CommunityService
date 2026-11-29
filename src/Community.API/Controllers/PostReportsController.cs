@@ -26,9 +26,9 @@ public class PostReportsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Xem hàng chờ báo cáo Pending — chỉ Admin.</summary>
+    /// <summary>Xem hàng chờ báo cáo Pending — Admin & Moderator.</summary>
     [HttpGet("pending")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Moderator")]
     public async Task<ActionResult<ResponseModel<PagedResponse<PostReportDto>>>> GetPending(
         [FromQuery] GetPendingReportsQuery query, CancellationToken cancellationToken)
     {
@@ -36,9 +36,9 @@ public class PostReportsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Duyệt (Approve=true → ẩn bài vi phạm) hoặc từ chối báo cáo — chỉ Admin.</summary>
+    /// <summary>Duyệt (Approve=true → ẩn bài vi phạm) hoặc từ chối báo cáo — Admin & Moderator.</summary>
     [HttpPut("{id:guid}/review")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Moderator")]
     public async Task<ActionResult<ResponseModel<bool>>> Review(Guid id, [FromBody] ReviewRequest body,
         CancellationToken cancellationToken)
     {
@@ -52,9 +52,9 @@ public class PostReportsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Xem hàng chờ báo cáo bình luận Pending (UC-29 / UC-62) — Quản trị viên hoặc tài khoản kiểm thử.</summary>
+    /// <summary>Xem hàng chờ báo cáo bình luận Pending (UC-29 / UC-62) — Admin & Moderator.</summary>
     [HttpGet("comments/pending")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Moderator")]
     public async Task<ActionResult<ResponseModel<PagedResponse<CommentReportDto>>>> GetPendingCommentReports(
         [FromQuery] Community.Application.Features.Comments.Queries.GetPendingCommentReports.GetPendingCommentReportsQuery query,
         CancellationToken cancellationToken)
@@ -63,9 +63,9 @@ public class PostReportsController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Duyệt (Approve=true → ẩn bình luận) hoặc từ chối báo cáo bình luận (UC-29 / UC-63) — Quản trị viên hoặc tài khoản kiểm thử.</summary>
+    /// <summary>Duyệt (Approve=true → ẩn bình luận) hoặc từ chối báo cáo bình luận (UC-29 / UC-63) — Admin & Moderator.</summary>
     [HttpPut("comments/{id:guid}/review")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Moderator")]
     public async Task<ActionResult<ResponseModel<bool>>> ReviewCommentReport(Guid id, [FromBody] ReviewRequest body,
         CancellationToken cancellationToken)
     {
