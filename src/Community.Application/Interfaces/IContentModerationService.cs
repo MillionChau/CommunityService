@@ -18,7 +18,7 @@ public class ModerationResult
     /// <summary>Lý do vi phạm nếu nội dung không hợp lệ.</summary>
     public string? Reason { get; set; }
 
-    /// <summary>Chi tiết bổ sung (issues, cleaned_text...) — dạng raw JSON để linh hoạt.</summary>
+    /// <summary>Chi tiết bổ sung (issues, cleaned_text...) - dạng raw JSON để linh hoạt.</summary>
     public string? RawResponse { get; set; }
 }
 

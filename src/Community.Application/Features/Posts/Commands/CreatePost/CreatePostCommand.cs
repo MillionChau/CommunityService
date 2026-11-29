@@ -49,7 +49,7 @@ public class CreatePostCommandValidator : AbstractValidator<CreatePostCommand>
 /// Đăng bài viết mới (FR-15 / UC-15) hoặc Lưu bản nháp (UC-18).
 /// Khi IsDraft = true: lưu bài viết ở trạng thái Draft, bỏ qua kiểm duyệt AI và không phát SignalR feed.
 /// Khi IsDraft = false: nội dung được kiểm duyệt bởi IContentModerationService (QualityService):
-/// hợp lệ → Published, vi phạm → Hidden (FLAGGED, chờ Admin xử lý).
+/// hợp lệ -> Published, vi phạm -> Hidden (FLAGGED, chờ Admin xử lý).
 /// AuthorId luôn lấy từ JWT.
 /// </summary>
 public class CreatePostCommandHandler : IRequestHandler<CreatePostCommand, ResponseModel<Guid>>
@@ -97,7 +97,7 @@ public class CreatePostCommandHandler : IRequestHandler<CreatePostCommand, Respo
         if (!_currentUser.IsAuthenticated || _currentUser.UserId is null)
             throw new UnauthorizedAccessException("Authentication is required.");
 
-        // AuthorId luôn lấy từ JWT token (không tin body — tránh đăng bài hộ người khác)
+        // AuthorId luôn lấy từ JWT token (không tin body - tránh đăng bài hộ người khác)
         var authorId = _currentUser.UserId.Value;
 
         // SPEC-REP: Kiểm tra quyền hạn đăng bài theo điểm tín nhiệm TSS & Chế tài xử phạt

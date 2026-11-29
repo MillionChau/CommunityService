@@ -52,7 +52,7 @@ public class GetPendingReportsQueryHandler
 
         var query = _postReportRepository
             .GetByExpression(r => r.Status == (int)ReportStatus.Pending, cancellationToken)
-            .OrderBy(r => r.CreatedDate); // cũ nhất trước — báo cáo lâu chưa xử lý lên đầu
+            .OrderBy(r => r.CreatedDate); // cũ nhất trước - báo cáo lâu chưa xử lý lên đầu
 
         var totalCount = await query.CountAsync(cancellationToken);
 

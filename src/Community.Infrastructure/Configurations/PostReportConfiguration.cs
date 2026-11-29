@@ -25,7 +25,7 @@ public class PostReportConfiguration : IEntityTypeConfiguration<PostReport>
         builder.HasIndex(r => r.PostId);
 
         // Ràng buộc dữ liệu: 1 user chỉ được MỘT báo cáo đang chờ duyệt cho mỗi bài viết.
-        // Unique index bộ phận (partial) chỉ áp dụng cho Status = 0 (Pending) — đặc trưng PostgreSQL.
+        // Unique index bộ phận (partial) chỉ áp dụng cho Status = 0 (Pending) - đặc trưng PostgreSQL.
         builder.HasIndex(r => new { r.PostId, r.ReporterId })
             .HasFilter("\"Status\" = 0")
             .IsUnique()

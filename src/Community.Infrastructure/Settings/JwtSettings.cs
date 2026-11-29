@@ -2,7 +2,7 @@ namespace Community.Infrastructure.Settings;
 
 /// <summary>
 /// Cấu hình JWT khớp contract với IdentityService (đọc từ section "JwtSettings").
-/// Token do IdentityService ký bằng HS256 với Secret chung — CommunityService chỉ xác thực.
+/// Token do IdentityService ký bằng HS256 với Secret chung - CommunityService chỉ xác thực.
 /// </summary>
 public class JwtSettings
 {

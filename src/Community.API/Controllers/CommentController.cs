@@ -15,7 +15,7 @@ namespace Community.API.Controllers;
 [Route("api/comments")]
 public class CommentController : ApiControllerBase
 {
-    /// <summary>Xem bình luận của một bài viết (FR-24 ngữ cảnh đọc) — công khai.</summary>
+    /// <summary>Xem bình luận của một bài viết (FR-24 ngữ cảnh đọc) - công khai.</summary>
     [HttpGet]
     [HttpGet("post/{postId:guid}")]
     [AllowAnonymous]
@@ -33,7 +33,7 @@ public class CommentController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Bình luận / trả lời bình luận (FR-24, FR-25) — cần đăng nhập.</summary>
+    /// <summary>Bình luận / trả lời bình luận (FR-24, FR-25) - cần đăng nhập.</summary>
     [HttpPost]
     [Authorize]
     public async Task<ActionResult<ResponseModel<CommentDto>>> Create(CreateCommentCommand command,
@@ -47,7 +47,7 @@ public class CommentController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Thích / bỏ thích bình luận (FR-28) — cần đăng nhập.</summary>
+    /// <summary>Thích / bỏ thích bình luận (FR-28) - cần đăng nhập.</summary>
     [HttpPost("{id:guid}/like")]
     [Authorize]
     public async Task<ActionResult<ResponseModel<ToggleCommentLikeResult>>> ToggleLike(Guid id,
@@ -57,7 +57,7 @@ public class CommentController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Chỉnh sửa nội dung bình luận (UC-33) — tác giả bình luận.</summary>
+    /// <summary>Chỉnh sửa nội dung bình luận (UC-33) - tác giả bình luận.</summary>
     [HttpPut("{id:guid}")]
     [Authorize]
     public async Task<ActionResult<ResponseModel<bool>>> Update(Guid id, [FromBody] UpdateCommentCommand command, CancellationToken cancellationToken)
@@ -67,7 +67,7 @@ public class CommentController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Xóa bình luận (FR-27) — tác giả bình luận hoặc Admin.</summary>
+    /// <summary>Xóa bình luận (FR-27) - tác giả bình luận hoặc Admin.</summary>
     [HttpDelete("{id:guid}")]
     [Authorize]
     public async Task<ActionResult<ResponseModel<bool>>> Delete(Guid id, CancellationToken cancellationToken)
@@ -76,7 +76,7 @@ public class CommentController : ApiControllerBase
         return Ok(result);
     }
 
-    /// <summary>Báo cáo vi phạm bình luận (FR-29 / UC-29) — cần đăng nhập.</summary>
+    /// <summary>Báo cáo vi phạm bình luận (FR-29 / UC-29) - cần đăng nhập.</summary>
     [HttpPost("{id:guid}/report")]
     [Authorize]
     public async Task<ActionResult<ResponseModel<CommentReportDto>>> Report(Guid id, [FromBody] ReportCommentRequest body,

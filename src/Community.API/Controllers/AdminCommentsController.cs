@@ -16,7 +16,7 @@ namespace Community.API.Controllers;
 public class AdminCommentsController : ApiControllerBase
 {
     /// <summary>
-    /// Bảng quản trị danh sách toàn bộ bình luận (UC-57) — phân trang, lọc theo status, isApproved, postId, từ khóa.
+    /// Bảng quản trị danh sách toàn bộ bình luận (UC-57) - phân trang, lọc theo status, isApproved, postId, từ khóa.
     /// </summary>
     [HttpGet]
     public async Task<ActionResult<ResponseModel<PagedResponse<CommentDto>>>> GetAll(
@@ -37,7 +37,7 @@ public class AdminCommentsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Chủ động ẩn bình luận vi phạm quy chuẩn cộng đồng (UC-59) — chuyển status sang Hidden (2).
+    /// Chủ động ẩn bình luận vi phạm quy chuẩn cộng đồng (UC-59) - chuyển status sang Hidden (2).
     /// </summary>
     [HttpPut("{id:guid}/hide")]
     public async Task<ActionResult<ResponseModel<bool>>> Hide(
@@ -53,7 +53,7 @@ public class AdminCommentsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Khôi phục bình luận đã bị ẩn (UC-60) — chuyển status về Published (1).
+    /// Khôi phục bình luận đã bị ẩn (UC-60) - chuyển status về Published (1).
     /// </summary>
     [HttpPut("{id:guid}/restore")]
     public async Task<ActionResult<ResponseModel<bool>>> Restore(Guid id, CancellationToken cancellationToken)
@@ -63,7 +63,7 @@ public class AdminCommentsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa bình luận vi phạm khỏi hệ thống (UC-61) — chỉ Admin.
+    /// Xóa bình luận vi phạm khỏi hệ thống (UC-61) - chỉ Admin.
     /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Roles = "Admin")]

@@ -27,7 +27,7 @@ public class PostConfiguration : IEntityTypeConfiguration<Post>
             .HasForeignKey(p => p.TechZoneId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // Quan hệ 1-nhiều: Post → Comments. Khi Post bị xóa vật lý, comment bị xóa theo.
+        // Quan hệ 1-nhiều: Post -> Comments. Khi Post bị xóa vật lý, comment bị xóa theo.
         builder.HasMany(p => p.Comments)
             .WithOne()
             .HasForeignKey(c => c.PostId)

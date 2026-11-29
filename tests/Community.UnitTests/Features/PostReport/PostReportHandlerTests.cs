@@ -17,7 +17,7 @@ namespace Community.UnitTests.Features.PostReports;
 
 /// <summary>
 /// Unit test UC-23 (báo cáo vi phạm + hàng chờ duyệt): chặn report trùng,
-/// chỉ Admin duyệt, duyệt → ẩn bài, thông báo kết quả cho reporter, queue cũ nhất trước.
+/// chỉ Admin duyệt, duyệt -> ẩn bài, thông báo kết quả cho reporter, queue cũ nhất trước.
 /// </summary>
 public class PostReportHandlerTests
 {
@@ -48,7 +48,7 @@ public class PostReportHandlerTests
         var result = await handler.Handle(
             new CreatePostReportCommand { PostId = post.Id, Reason = "Spam link" }, CancellationToken.None);
 
-        // Assert — report Pending + đẩy vào hàng chờ Admin (PendingReport notification)
+        // Assert - report Pending + đẩy vào hàng chờ Admin (PendingReport notification)
         Assert.True(result.IsSuccess);
         Assert.Equal((int)ReportStatus.Pending, result.Data!.Status);
 
@@ -63,7 +63,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task CreateReport_DuplicatePendingReport_ShouldReturnError()
     {
-        // Arrange — user đã có 1 report Pending cho bài này
+        // Arrange - user đã có 1 report Pending cho bài này
         var reporterId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
         var existing = TestFixture.CreateReport(postId: post.Id, reporterId: reporterId, status: (int)ReportStatus.Pending);
@@ -85,7 +85,7 @@ public class PostReportHandlerTests
         var result = await handler.Handle(
             new CreatePostReportCommand { PostId = post.Id, Reason = "lại spam" }, CancellationToken.None);
 
-        // Assert — bị chặn, KHÔNG thêm report mới, KHÔNG notify
+        // Assert - bị chặn, KHÔNG thêm report mới, KHÔNG notify
         Assert.False(result.IsSuccess);
         Assert.Contains("already reported", result.Message, StringComparison.OrdinalIgnoreCase);
         _f.PostReportRepository.Verify(r => r.AddAsync(It.IsAny<PostReport>(), It.IsAny<CancellationToken>()), Times.Never);
@@ -95,7 +95,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task CreateReport_AfterPreviousReportResolved_ShouldAllowNewReport()
     {
-        // Arrange — report cũ đã Approved (không còn Pending) → được report lại
+        // Arrange - report cũ đã Approved (không còn Pending) -> được report lại
         var reporterId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
         var resolved = TestFixture.CreateReport(postId: post.Id, reporterId: reporterId, status: (int)ReportStatus.Approved);
@@ -157,7 +157,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task CreateReport_DuplicateCheck_CorrectlyScopesToSameUserAndPost()
     {
-        // Arrange — report Pending của user KHÁC trên cùng bài → không chặn
+        // Arrange - report Pending của user KHÁC trên cùng bài -> không chặn
         var reporterId = Guid.NewGuid();
         var otherUserId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
@@ -184,12 +184,12 @@ public class PostReportHandlerTests
         Assert.True(result.IsSuccess);
     }
 
-    // ================= REVIEW REPORT (UC-23 — Admin) =================
+    // ================= REVIEW REPORT (UC-23 - Admin) =================
 
     [Fact]
     public async Task Review_Approve_ShouldHidePost_AndNotifyReporter_AndResolveQueue()
     {
-        // Arrange — Admin duyệt report → bài bị ẩn, reporter nhận PostHidden, queue được resolve
+        // Arrange - Admin duyệt report -> bài bị ẩn, reporter nhận PostHidden, queue được resolve
         var adminId = Guid.NewGuid();
         var reporterId = Guid.NewGuid();
         var post = TestFixture.CreatePost();
@@ -224,7 +224,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task Review_Reject_ShouldKeepPostVisible_AndNotifyReportReviewed()
     {
-        // Arrange — Admin từ chối report → bài giữ nguyên Published
+        // Arrange - Admin từ chối report -> bài giữ nguyên Published
         var adminId = Guid.NewGuid();
         var post = TestFixture.CreatePost(status: (int)ContentStatus.Published);
         var report = TestFixture.CreateReport(postId: post.Id, status: (int)ReportStatus.Pending);
@@ -241,7 +241,7 @@ public class PostReportHandlerTests
         var result = await handler.Handle(
             new ReviewPostReportCommand { ReportId = report.Id, Approve = false }, CancellationToken.None);
 
-        // Assert — báo Fromchối: status Rejected, bài vẫn Published
+        // Assert - báo Fromchối: status Rejected, bài vẫn Published
         Assert.True(result.IsSuccess);
         Assert.Equal((int)ReportStatus.Rejected, report.Status);
         Assert.Equal((int)ContentStatus.Published, post.Status);
@@ -255,7 +255,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task Review_ByNonAdmin_ShouldThrowUnauthorized()
     {
-        // Arrange — user thường không được duyệt
+        // Arrange - user thường không được duyệt
         _f.LoginAs(Guid.NewGuid(), "user", isAdmin: false);
         var handler = new ReviewPostReportCommandHandler(
             _f.PostReportRepository.Object, _f.PostRepository.Object, _f.UnitOfWork.Object,
@@ -286,7 +286,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task Review_AlreadyReviewedReport_ShouldReturnErrorWithoutDoubleProcessing()
     {
-        // Arrange — report đã Approved trước đó → chặn duyệt 2 lần
+        // Arrange - report đã Approved trước đó -> chặn duyệt 2 lần
         var report = TestFixture.CreateReport(status: (int)ReportStatus.Approved);
         _f.LoginAs(Guid.NewGuid(), "admin", isAdmin: true);
         _f.PostReportRepository.Setup(r => r.GetByIdAsync(report.Id, It.IsAny<CancellationToken>())).ReturnsAsync(report);
@@ -299,7 +299,7 @@ public class PostReportHandlerTests
         var result = await handler.Handle(
             new ReviewPostReportCommand { ReportId = report.Id, Approve = true }, CancellationToken.None);
 
-        // Assert — trả lỗi, KHÔNG lưu gì thêm
+        // Assert - trả lỗi, KHÔNG lưu gì thêm
         Assert.False(result.IsSuccess);
         Assert.Contains("already been reviewed", result.Message, StringComparison.OrdinalIgnoreCase);
         _f.UnitOfWork.Verify(u => u.SaveAsync(It.IsAny<CancellationToken>()), Times.Never);
@@ -308,7 +308,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task Review_Approve_WhenPostAlreadyDeleted_ShouldStillSucceed()
     {
-        // Arrange — bài đã bị xóa trước khi duyệt → không crash, vẫn duyệt report
+        // Arrange - bài đã bị xóa trước khi duyệt -> không crash, vẫn duyệt report
         var report = TestFixture.CreateReport(status: (int)ReportStatus.Pending);
         _f.LoginAs(Guid.NewGuid(), "admin", isAdmin: true);
         _f.PostReportRepository.Setup(r => r.GetByIdAsync(report.Id, It.IsAny<CancellationToken>())).ReturnsAsync(report);
@@ -331,7 +331,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task Review_Approve_ShouldCommitReportAndPostInSingleSave()
     {
-        // Arrange — report + post phải commit trong MỘT transaction
+        // Arrange - report + post phải commit trong MỘT transaction
         var report = TestFixture.CreateReport(status: (int)ReportStatus.Pending);
         var post = TestFixture.CreatePost();
         _f.LoginAs(Guid.NewGuid(), "admin", isAdmin: true);
@@ -346,7 +346,7 @@ public class PostReportHandlerTests
         await handler.Handle(
             new ReviewPostReportCommand { ReportId = report.Id, Approve = true }, CancellationToken.None);
 
-        // Assert — SaveAsync gọi đúng 1 lần cho cả 2 thay đổi
+        // Assert - SaveAsync gọi đúng 1 lần cho cả 2 thay đổi
         _f.UnitOfWork.Verify(u => u.SaveAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -379,7 +379,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task GetPendingReports_AsAdmin_ShouldReturnOnlyPending()
     {
-        // Arrange — queue chỉ chứa Pending, loại Approved/Rejected
+        // Arrange - queue chỉ chứa Pending, loại Approved/Rejected
         var pendingReports = new List<PostReport>
         {
             TestFixture.CreateReport(status: (int)ReportStatus.Pending),
@@ -409,7 +409,7 @@ public class PostReportHandlerTests
     [Fact]
     public async Task GetPendingReports_ShouldOrderOldestFirst_AndPaginate()
     {
-        // Arrange — 3 pending với CreatedDate khác nhau, pageSize 2 → trang 1 lấy 2 cũ nhất
+        // Arrange - 3 pending với CreatedDate khác nhau, pageSize 2 -> trang 1 lấy 2 cũ nhất
         var oldest = TestFixture.CreateReport(status: (int)ReportStatus.Pending);
         oldest.CreatedDate = DateTime.UtcNow.AddDays(-3);
         var middle = TestFixture.CreateReport(status: (int)ReportStatus.Pending);
@@ -426,7 +426,7 @@ public class PostReportHandlerTests
         // Act
         var result = await handler.Handle(new GetPendingReportsQuery { Page = 1, PageSize = 2 }, CancellationToken.None);
 
-        // Assert — cũ nhất lên đầu (UC-23: báo cáo lâu chưa xử lý ưu tiên)
+        // Assert - cũ nhất lên đầu (UC-23: báo cáo lâu chưa xử lý ưu tiên)
         var items = result.Data!.Items.ToList();
         Assert.Equal(2, items.Count);
         Assert.Equal(oldest.Id, items[0].Id);

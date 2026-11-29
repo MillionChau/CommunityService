@@ -13,7 +13,7 @@ using Xunit;
 namespace Community.UnitTests.Features.Posts;
 
 /// <summary>
-/// Unit test UC-10 → UC-13 (bảng tin có phân trang/tìm kiếm/lọc):
+/// Unit test UC-10 -> UC-13 (bảng tin có phân trang/tìm kiếm/lọc):
 /// mặc định chỉ hiện Published, tìm kiếm theo keyword, Admin được lọc trạng thái,
 /// điền IsLikedByViewer/IsBookmarkedByViewer theo JWT của người xem.
 /// </summary>
@@ -23,7 +23,7 @@ public class GetPostsQueryHandlerTests
 
     private GetPostsQueryHandler BuildHandler()
     {
-        // Default: like/bookmark rỗng (EF InMemory async provider) — từng test tự setup PostRepository data
+        // Default: like/bookmark rỗng (EF InMemory async provider) - từng test tự setup PostRepository data
         _f.PostLikeRepository
             .Setup(r => r.GetByExpression(It.IsAny<Expression<Func<PostLike, bool>>>(), It.IsAny<CancellationToken>()))
             .Returns((Expression<Func<PostLike, bool>>? expr, CancellationToken _) =>
@@ -47,7 +47,7 @@ public class GetPostsQueryHandlerTests
     [Fact]
     public async Task Handle_ByDefault_ShouldReturnOnlyPublishedPosts()
     {
-        // Arrange — 2 bài published + 1 hidden + 1 draft
+        // Arrange - 2 bài published + 1 hidden + 1 draft
         var published = new List<Post>
         {
             TestFixture.CreatePost(status: (int)ContentStatus.Published),
@@ -71,7 +71,7 @@ public class GetPostsQueryHandlerTests
         // Act
         var result = await handler.Handle(new GetPostsQuery { Page = 1, PageSize = 10 }, CancellationToken.None);
 
-        // Assert — chỉ 2 bài Published xuất hiện
+        // Assert - chỉ 2 bài Published xuất hiện
         Assert.True(result.IsSuccess);
         Assert.Equal(2, result.Data!.TotalCount);
         Assert.Equal(2, result.Data.Items.Count());
@@ -99,7 +99,7 @@ public class GetPostsQueryHandlerTests
         // Act
         var result = await handler.Handle(new GetPostsQuery { Page = 1, PageSize = 10, Search = "react" }, CancellationToken.None);
 
-        // Assert — FR-12: tìm kiếm không phân biệt hoa thường, 2 bài khớp
+        // Assert - FR-12: tìm kiếm không phân biệt hoa thường, 2 bài khớp
         Assert.True(result.IsSuccess);
         Assert.Equal(2, result.Data!.TotalCount);
         Assert.All(result.Data.Items, p => Assert.Contains("react", p.Content!, StringComparison.OrdinalIgnoreCase));
@@ -108,7 +108,7 @@ public class GetPostsQueryHandlerTests
     [Fact]
     public async Task Handle_NonAdminRequestingHiddenStatus_ShouldBeForcedToPublished()
     {
-        // Arrange — user thường cố lọc bài Hidden phải bị ép về Published
+        // Arrange - user thường cố lọc bài Hidden phải bị ép về Published
         var all = _f.ToAsyncQueryable(new List<Post>
         {
             TestFixture.CreatePost(status: (int)ContentStatus.Published),
@@ -127,7 +127,7 @@ public class GetPostsQueryHandlerTests
         var result = await handler.Handle(
             new GetPostsQuery { Page = 1, PageSize = 10, Status = (int)ContentStatus.Hidden }, CancellationToken.None);
 
-        // Assert — bị ép về Published nên chỉ thấy 1 bài published
+        // Assert - bị ép về Published nên chỉ thấy 1 bài published
         Assert.True(result.IsSuccess);
         Assert.Single(result.Data!.Items);
         Assert.Equal((int)ContentStatus.Published, 1); // sanity: enum value
@@ -136,7 +136,7 @@ public class GetPostsQueryHandlerTests
     [Fact]
     public async Task Handle_AdminRequestingHiddenStatus_ShouldSeeHiddenPosts()
     {
-        // Arrange — Admin lọc Hidden → thấy đúng bài ẩn
+        // Arrange - Admin lọc Hidden -> thấy đúng bài ẩn
         var hiddenPost = TestFixture.CreatePost(status: (int)ContentStatus.Hidden);
         var all = _f.ToAsyncQueryable(new List<Post>
         {
@@ -165,7 +165,7 @@ public class GetPostsQueryHandlerTests
     [Fact]
     public async Task Handle_WithLoggedInViewer_ShouldFillViewerFlags()
     {
-        // Arrange — viewer đã like 1 bài và bookmark 1 bài trong trang
+        // Arrange - viewer đã like 1 bài và bookmark 1 bài trong trang
         var viewerId = Guid.NewGuid();
         var postA = TestFixture.CreatePost(status: (int)ContentStatus.Published);
         var postB = TestFixture.CreatePost(status: (int)ContentStatus.Published);
@@ -189,7 +189,7 @@ public class GetPostsQueryHandlerTests
                 expr == null ? bookmarks : bookmarks.Where(expr));
 
         _f.LoginAs(viewerId, "viewer");
-        // Dựng handler trực tiếp — likes/bookmarks đã setup riêng, KHÔNG gọi BuildHandler (sẽ đè empty)
+        // Dựng handler trực tiếp - likes/bookmarks đã setup riêng, KHÔNG gọi BuildHandler (sẽ đè empty)
         var handler = new GetPostsQueryHandler(
             _f.PostRepository.Object, _f.TechZoneRepository.Object, _f.PostLikeRepository.Object, _f.PostBookmarkRepository.Object,
             _f.Mapper, _f.CurrentUser.Object);
@@ -208,7 +208,7 @@ public class GetPostsQueryHandlerTests
     [Fact]
     public async Task Handle_Pagination_ShouldReturnCorrectPage()
     {
-        // Arrange — 25 bài, lấy trang 3 với pageSize 10 → còn 5 bài
+        // Arrange - 25 bài, lấy trang 3 với pageSize 10 -> còn 5 bài
         var all = _f.ToAsyncQueryable(Enumerable.Range(0, 25)
             .Select(_ => TestFixture.CreatePost(status: (int)ContentStatus.Published))
             .ToList());
@@ -307,10 +307,10 @@ public class GetPostsQueryHandlerTests
         _f.LoginAs(myUserId, "myself", isAdmin: false);
         var handler = BuildHandler();
 
-        // Act — duyệt Bảng tin Newsfeed (không truyền AuthorId cụ thể)
+        // Act - duyệt Bảng tin Newsfeed (không truyền AuthorId cụ thể)
         var result = await handler.Handle(new GetPostsQuery { Page = 1, PageSize = 10 }, CancellationToken.None);
 
-        // Assert — Bài viết của chính mình phải bị ẩn, chỉ thấy bài của người khác
+        // Assert - Bài viết của chính mình phải bị ẩn, chỉ thấy bài của người khác
         Assert.True(result.IsSuccess);
         Assert.Single(result.Data!.Items);
         Assert.Equal(otherPost.Id, result.Data.Items.First().Id);

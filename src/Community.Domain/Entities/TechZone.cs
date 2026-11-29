@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Community.Domain.Entities;
 
 /// <summary>
-/// Chủ đề công nghệ / TechZone (UC-14 & UC-69 → UC-74).
+/// Chủ đề công nghệ / TechZone (UC-14 & UC-69 -> UC-74).
 /// </summary>
 [Table("TechZones")]
 public class TechZone : AuditableEntity<Guid>

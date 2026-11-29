@@ -94,7 +94,7 @@ public class TogglePostBookmarkCommandHandler : IRequestHandler<TogglePostBookma
 
         var result = new ToggleBookmarkResult(post.Id, isBookmarked, post.BookmarksCount ?? 0);
 
-        // Bookmark là hành động riêng tư của từng user — chỉ broadcast cho trang chi tiết
+        // Bookmark là hành động riêng tư của từng user - chỉ broadcast cho trang chi tiết
         await _notifier.NotifyPostAsync(post.Id, "post-bookmark-changed",
             new { postId = post.Id, bookmarksCount = result.BookmarksCount }, cancellationToken);
 

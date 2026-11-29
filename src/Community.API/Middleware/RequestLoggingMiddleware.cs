@@ -4,11 +4,11 @@ namespace Community.API.Middleware;
 
 /// <summary>
 /// Ghi log console mỗi request: method, path, status, thời gian phản hồi (ms),
-/// định danh người gọi và trace id — format đồng bộ với GatewayService
+/// định danh người gọi và trace id - format đồng bộ với GatewayService
 /// để soi chéo một request xuyên qua hệ thống bằng trace id.
 ///
 /// Đặt ĐẦU pipeline (trước exception handler) để bắt mọi request.
-/// Mức log: >= 500 Error · >= 400 Warning · còn lại Information.
+/// Mức log: >= 500 Error - >= 400 Warning - còn lại Information.
 /// Bỏ qua /healthz và /swagger* để không làm nhiễu console.
 /// </summary>
 public sealed class RequestLoggingMiddleware

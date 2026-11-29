@@ -2,7 +2,7 @@ namespace Community.Application.Interfaces;
 
 /// <summary>
 /// Gửi sự kiện realtime đến các client qua SignalR (FR realtime cho bài viết/bình luận).
-/// Implement ở tầng API bằng IHubContext — Application không phụ thuộc SignalR.
+/// Implement ở tầng API bằng IHubContext - Application không phụ thuộc SignalR.
 /// </summary>
 public interface IRealTimeNotifier
 {

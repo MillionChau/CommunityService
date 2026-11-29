@@ -114,8 +114,8 @@ public class ReviewCommentReportCommandHandler : IRequestHandler<ReviewCommentRe
             RecipientId = report.ReporterId,
             Type = request.Approve ? NotificationTypes.PostHidden : NotificationTypes.ReportReviewed,
             Content = request.Approve
-                ? "Báo cáo của bạn về bình luận đã được chấp nhận — bình luận vi phạm đã bị ẩn."
-                : "Báo cáo của bạn đã được xem xét — bình luận không vi phạm.",
+                ? "Báo cáo của bạn về bình luận đã được chấp nhận - bình luận vi phạm đã bị ẩn."
+                : "Báo cáo của bạn đã được xem xét - bình luận không vi phạm.",
             LinkUrl = postId.HasValue ? $"/posts/{postId.Value}" : "/posts",
             RelatedEntityId = report.Id,
             RelatedPostId = postId,

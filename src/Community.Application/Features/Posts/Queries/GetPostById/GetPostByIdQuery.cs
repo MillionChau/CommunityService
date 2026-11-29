@@ -42,7 +42,8 @@ public class GetPostByIdQueryHandler : IRequestHandler<GetPostByIdQuery, Respons
     public async Task<ResponseModel<PostDto>> Handle(GetPostByIdQuery request, CancellationToken cancellationToken)
     {
         var post = await _postRepository.GetByIdAsync(request.Id, cancellationToken);
-        if (post == null)
+        if (post == null || post.IsDeleted == 1 ||
+            (post.Status == (int)ContentStatus.Deleted && (!_currentUser.IsAuthenticated || !_currentUser.IsAdmin)))
             throw new NotFoundException(nameof(Post), request.Id);
 
         // Bảo vệ quyền riêng tư bản nháp (UC-18): Chỉ tác giả hoặc Admin mới có quyền xem bài nháp

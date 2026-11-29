@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Community.Infrastructure.Services;
 
 /// <summary>
-/// Dịch vụ kiểm duyệt nội dung thực tế — gọi HTTP POST sang QualityService (/api/v1/quality/analyze).
+/// Dịch vụ kiểm duyệt nội dung thực tế - gọi HTTP POST sang QualityService (/api/v1/quality/analyze).
 /// Cơ chế Degrade an toàn: Khi QualityService không phản hồi hoặc timeout (3s), hệ thống tự động
 /// chấp nhận bài viết tạm thời (IsValid = true, safe) để đảm bảo trải nghiệm người dùng không bị gián đoạn.
 /// </summary>
@@ -31,6 +31,12 @@ public class HttpContentModerationService : IContentModerationService
         _httpClient.BaseAddress = new Uri(baseUrl);
         var timeoutSeconds = configuration.GetValue<int>("QualityService:TimeoutSeconds", 15);
         _httpClient.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
+
+        var apiKey = configuration["QualityService:ApiKey"] ?? configuration["NotificationService:ApiKey"];
+        if (!string.IsNullOrWhiteSpace(apiKey))
+        {
+            _httpClient.DefaultRequestHeaders.TryAddWithoutValidation("X-Api-Key", apiKey);
+        }
     }
 
     public Task<ModerationResult> CheckAsync(string content, CancellationToken cancellationToken = default)

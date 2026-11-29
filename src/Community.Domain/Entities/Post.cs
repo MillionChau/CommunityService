@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Community.Domain.Entities
 {
     /// <summary>
-    /// Bài viết cộng đồng (FR-10 → FR-23). Trạng thái theo enum ContentStatus:
+    /// Bài viết cộng đồng (FR-10 -> FR-23). Trạng thái theo enum ContentStatus:
     /// Draft = 0, Published = 1, Hidden = 2 (bị ẩn do vi phạm), Deleted = 3 (soft delete).
     /// </summary>
     [Table("Posts")]

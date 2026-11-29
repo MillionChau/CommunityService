@@ -15,7 +15,7 @@ using Xunit;
 namespace Community.UnitTests.Features.Comments;
 
 /// <summary>
-/// Unit test UC-27 (xóa bình luận — soft delete + giảm counter, chỉ author/Admin)
+/// Unit test UC-27 (xóa bình luận - soft delete + giảm counter, chỉ author/Admin)
 /// và ngữ cảnh đọc bình luận của bài viết (FR-24): ẩn Deleted/Hidden, Admin thấy Hidden.
 /// </summary>
 public class DeleteAndGetCommentsHandlerTests
@@ -44,7 +44,7 @@ public class DeleteAndGetCommentsHandlerTests
         // Act
         var result = await handler.Handle(new DeleteCommentCommand { Id = comment.Id }, CancellationToken.None);
 
-        // Assert — soft delete + counter 3 → 2
+        // Assert - soft delete + counter 3 -> 2
         Assert.True(result.IsSuccess);
         Assert.Equal((int)ContentStatus.Deleted, comment.Status);
         Assert.Equal(2, post.CommentsCount);
@@ -54,7 +54,7 @@ public class DeleteAndGetCommentsHandlerTests
     [Fact]
     public async Task DeleteComment_ByAdmin_ShouldSucceed()
     {
-        // Arrange — Admin xóa comment vi phạm của người khác
+        // Arrange - Admin xóa comment vi phạm của người khác
         var comment = TestFixture.CreateComment(authorId: Guid.NewGuid());
         _f.LoginAs(Guid.NewGuid(), "admin", isAdmin: true);
         _f.CommentRepository.Setup(r => r.GetByIdAsync(comment.Id, It.IsAny<CancellationToken>())).ReturnsAsync(comment);
@@ -147,7 +147,7 @@ public class DeleteAndGetCommentsHandlerTests
     [Fact]
     public async Task GetComments_AsUser_ShouldHideDeletedAndHiddenComments()
     {
-        // Arrange — 3 comment: published + hidden + deleted → user chỉ thấy published
+        // Arrange - 3 comment: published + hidden + deleted -> user chỉ thấy published
         var post = TestFixture.CreatePost();
         var comments = new List<Comment>
         {
@@ -171,7 +171,7 @@ public class DeleteAndGetCommentsHandlerTests
     [Fact]
     public async Task GetComments_AsAdmin_ShouldAlsoOnlySeePublishedCommentsInCommunityFeed()
     {
-        // Arrange — Phía Community Feed chỉ hiển thị Published cho mọi người (Admin kiểm duyệt ở Admin portal)
+        // Arrange - Phía Community Feed chỉ hiển thị Published cho mọi người (Admin kiểm duyệt ở Admin portal)
         var post = TestFixture.CreatePost();
         var comments = new List<Comment>
         {
@@ -194,7 +194,7 @@ public class DeleteAndGetCommentsHandlerTests
     [Fact]
     public async Task GetComments_WhenPostIsDeleted_ShouldThrowNotFound()
     {
-        // Arrange — bài đã xóa thì không xem comment nữa
+        // Arrange - bài đã xóa thì không xem comment nữa
         var post = TestFixture.CreatePost(status: (int)ContentStatus.Deleted);
         _f.LoginAs(Guid.NewGuid(), "user");
         _f.PostRepository.Setup(r => r.GetByIdAsync(post.Id, It.IsAny<CancellationToken>())).ReturnsAsync(post);
@@ -208,7 +208,7 @@ public class DeleteAndGetCommentsHandlerTests
     [Fact]
     public async Task GetComments_ShouldAssembleThreadedTree_WithRepliesUnderRoot()
     {
-        // Arrange — 1 comment gốc và 2 replies con (UC-25)
+        // Arrange - 1 comment gốc và 2 replies con (UC-25)
         var post = TestFixture.CreatePost();
         var rootId = Guid.NewGuid();
         var reply1Id = Guid.NewGuid();
@@ -228,7 +228,7 @@ public class DeleteAndGetCommentsHandlerTests
         // Act
         var result = await handler.Handle(new GetCommentsByPostQuery(post.Id), CancellationToken.None);
 
-        // Assert — Root comments chỉ có 1, trong đó Replies có 2 phần tử
+        // Assert - Root comments chỉ có 1, trong đó Replies có 2 phần tử
         Assert.True(result.IsSuccess);
         var roots = result.Data!.ToList();
         Assert.Single(roots);

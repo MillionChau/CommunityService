@@ -13,7 +13,7 @@ using Xunit;
 namespace Community.UnitTests.Features.Interactions;
 
 /// <summary>
-/// Unit test UC-22 (chia sẻ bài — Guest được phép) và UC-20 (danh sách đã lưu của tôi).
+/// Unit test UC-22 (chia sẻ bài - Guest được phép) và UC-20 (danh sách đã lưu của tôi).
 /// </summary>
 public class ShareAndMyBookmarksHandlerTests
 {
@@ -24,7 +24,7 @@ public class ShareAndMyBookmarksHandlerTests
     [Fact]
     public async Task Share_ShouldIncrementSharesCount_AndReturnShareLink()
     {
-        // Arrange — Guest (chưa đăng nhập) vẫn share được theo ma trận quyền SRS
+        // Arrange - Guest (chưa đăng nhập) vẫn share được theo ma trận quyền SRS
         var post = TestFixture.CreatePost();
         post.SharesCount = 7;
         _f.Logout();
@@ -37,7 +37,7 @@ public class ShareAndMyBookmarksHandlerTests
         // Act
         var result = await handler.Handle(new SharePostCommand(post.Id), CancellationToken.None);
 
-        // Assert — 7 → 8, link chuẩn dạng /posts/{id}
+        // Assert - 7 -> 8, link chuẩn dạng /posts/{id}
         Assert.True(result.IsSuccess);
         Assert.Equal(8, result.Data!.SharesCount);
         Assert.Equal($"/posts/{post.Id}", result.Data.ShareLink);
@@ -47,7 +47,7 @@ public class ShareAndMyBookmarksHandlerTests
     [Fact]
     public async Task Share_ByLoggedInUser_ShouldNotifyPostAuthor()
     {
-        // Arrange — bob share bài của alice → alice nhận PostShared
+        // Arrange - bob share bài của alice -> alice nhận PostShared
         var bobId = Guid.NewGuid();
         var aliceId = Guid.NewGuid();
         var post = TestFixture.CreatePost(authorId: aliceId);
@@ -71,7 +71,7 @@ public class ShareAndMyBookmarksHandlerTests
     [Fact]
     public async Task Share_AsGuest_ShouldNotNotify()
     {
-        // Arrange — guest share: không biết ai share → không thông báo
+        // Arrange - guest share: không biết ai share -> không thông báo
         var post = TestFixture.CreatePost();
         _f.Logout();
         _f.PostRepository.Setup(r => r.GetByIdAsync(post.Id, It.IsAny<CancellationToken>())).ReturnsAsync(post);
@@ -147,7 +147,7 @@ public class ShareAndMyBookmarksHandlerTests
     [Fact]
     public async Task GetMyBookmarks_ShouldReturnOnlyMyBookmarkedPosts_WithIsBookmarkedTrue()
     {
-        // Arrange — user đã lưu 2 bài
+        // Arrange - user đã lưu 2 bài
         var userId = Guid.NewGuid();
         var postA = TestFixture.CreatePost();
         var postB = TestFixture.CreatePost();
@@ -167,11 +167,11 @@ public class ShareAndMyBookmarksHandlerTests
         // Act
         var result = await handler.Handle(new GetMyBookmarksQuery { Page = 1, PageSize = 10 }, CancellationToken.None);
 
-        // Assert — 2 bài, đều IsBookmarkedByViewer = true, mới lưu lên trước
+        // Assert - 2 bài, đều IsBookmarkedByViewer = true, mới lưu lên trước
         Assert.True(result.IsSuccess);
         Assert.Equal(2, result.Data!.TotalCount);
         Assert.All(result.Data.Items, p => Assert.True(p.IsBookmarkedByViewer));
-        Assert.Equal(postB.Id, result.Data.Items.First().Id); // lưu sau → lên trước
+        Assert.Equal(postB.Id, result.Data.Items.First().Id); // lưu sau -> lên trước
     }
 
     [Fact]
@@ -190,7 +190,7 @@ public class ShareAndMyBookmarksHandlerTests
     [Fact]
     public async Task GetMyBookmarks_ShouldNotIncludeOtherUsersBookmarks()
     {
-        // Arrange — repo lọc theo userId trong handler; mock trả toàn bộ nhưng
+        // Arrange - repo lọc theo userId trong handler; mock trả toàn bộ nhưng
         // expression Where(b => b.UserId == userId) phải loại bookmark của người khác
         var userId = Guid.NewGuid();
         var otherUserId = Guid.NewGuid();
@@ -211,7 +211,7 @@ public class ShareAndMyBookmarksHandlerTests
         // Act
         var result = await handler.Handle(new GetMyBookmarksQuery { Page = 1, PageSize = 10 }, CancellationToken.None);
 
-        // Assert — chỉ bookmark của mình
+        // Assert - chỉ bookmark của mình
         Assert.Equal(1, result.Data!.TotalCount);
         Assert.Equal(myPost.Id, result.Data.Items.First().Id);
     }

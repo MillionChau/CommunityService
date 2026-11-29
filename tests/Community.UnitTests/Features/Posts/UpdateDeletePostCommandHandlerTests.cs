@@ -48,7 +48,7 @@ public class UpdateDeletePostCommandHandlerTests
     [Fact]
     public async Task Update_ByNonAuthor_ShouldThrowForbidden()
     {
-        // Arrange — user khác không được sửa bài người khác
+        // Arrange - user khác không được sửa bài người khác
         _f.LoginAs(Guid.NewGuid(), "mallory");
         var post = TestFixture.CreatePost(Guid.NewGuid());
         _f.PostRepository.Setup(r => r.GetByIdAsync(post.Id, It.IsAny<CancellationToken>())).ReturnsAsync(post);
@@ -65,7 +65,7 @@ public class UpdateDeletePostCommandHandlerTests
     [Fact]
     public async Task Update_ByAdmin_ShouldBypassOwnership()
     {
-        // Arrange — Admin được sửa mọi bài
+        // Arrange - Admin được sửa mọi bài
         _f.LoginAs(Guid.NewGuid(), "admin", isAdmin: true);
         var post = TestFixture.CreatePost(Guid.NewGuid());
         _f.PostRepository.Setup(r => r.GetByIdAsync(post.Id, It.IsAny<CancellationToken>())).ReturnsAsync(post);
@@ -99,7 +99,7 @@ public class UpdateDeletePostCommandHandlerTests
         // Act
         var result = await handler.Handle(new UpdatePostCommand { Id = post.Id, Content = "bad" }, CancellationToken.None);
 
-        // Assert — trả lỗi, không đổi nội dung, không save
+        // Assert - trả lỗi, không đổi nội dung, không save
         Assert.False(result.IsSuccess);
         Assert.NotEqual("bad", post.Content);
         _f.UnitOfWork.Verify(u => u.SaveAsync(It.IsAny<CancellationToken>()), Times.Never);
@@ -136,7 +136,7 @@ public class UpdateDeletePostCommandHandlerTests
         // Act
         var result = await handler.Handle(new DeletePostCommand { Id = post.Id }, CancellationToken.None);
 
-        // Assert — soft delete: Status = Deleted, KHÔNG xóa vật lý
+        // Assert - soft delete: Status = Deleted, KHÔNG xóa vật lý
         Assert.True(result.IsSuccess);
         Assert.Equal((int)ContentStatus.Deleted, post.Status);
         _f.PostRepository.Verify(r => r.DeleteAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);
@@ -193,7 +193,7 @@ public class UpdateDeletePostCommandHandlerTests
         // Act
         await handler.Handle(new DeletePostCommand { Id = post.Id }, CancellationToken.None);
 
-        // Assert — cả feed lẫn trang chi tiết phải nhận event
+        // Assert - cả feed lẫn trang chi tiết phải nhận event
         _f.Notifier.Verify(n => n.NotifyFeedAsync("post-deleted", It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
         _f.Notifier.Verify(n => n.NotifyPostAsync(post.Id, "post-deleted", It.IsAny<object>(), It.IsAny<CancellationToken>()), Times.Once);
     }

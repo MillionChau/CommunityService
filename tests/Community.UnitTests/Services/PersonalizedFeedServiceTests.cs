@@ -182,7 +182,7 @@ public class PersonalizedFeedServiceTests
         // Act
         var ranked = service.RankPosts(candidates, userContext, "relevant");
 
-        // Assert — Bài chưa đọc phải được ưu tiên đứng trước bài đã đọc/tương tác
+        // Assert - Bài chưa đọc phải được ưu tiên đứng trước bài đã đọc/tương tác
         Assert.Equal(unreadPost.Id, ranked[0].Id);
         Assert.Equal(seenPost.Id, ranked[1].Id);
     }
@@ -223,7 +223,7 @@ public class PersonalizedFeedServiceTests
         // Act
         var ranked = service.RankPosts(candidates, userContext, "relevant");
 
-        // Assert — Bài của chính mình phải bị ẩn hoàn toàn khỏi kết quả
+        // Assert - Bài của chính mình phải bị ẩn hoàn toàn khỏi kết quả
         Assert.Single(ranked);
         Assert.Equal(otherPost.Id, ranked[0].Id);
         Assert.DoesNotContain(ranked, p => p.AuthorId == myUserId);

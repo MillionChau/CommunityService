@@ -8,7 +8,7 @@ namespace Community.Infrastructure.Services;
 
 /// <summary>
 /// Gọi NotificationService (internal API + header X-Api-Key).
-/// Nguyên tắc best-effort: mọi lỗi (network, 5xx, timeout) đều được nuốt và log cảnh báo —
+/// Nguyên tắc best-effort: mọi lỗi (network, 5xx, timeout) đều được nuốt và log cảnh báo -
 /// việc like/comment/share KHÔNG được phép thất bại chỉ vì NotificationService chết.
 /// </summary>
 public class NotificationHttpClient : INotificationClient
@@ -50,9 +50,9 @@ public class NotificationHttpClient : INotificationClient
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
-            // TaskCanceledException: timeout 3s — NotificationService có thể đang chết
+            // TaskCanceledException: timeout 3s - NotificationService có thể đang chết
             _logger.LogWarning(ex,
-                "Could not reach NotificationService — skipped {Count} notification(s). Main flow is unaffected.",
+                "Could not reach NotificationService - skipped {Count} notification(s). Main flow is unaffected.",
                 notifications.Count);
         }
     }

@@ -23,10 +23,10 @@ public class TogglePostLikeCommandValidator : AbstractValidator<TogglePostLikeCo
 }
 
 /// <summary>
-/// Thích / bỏ thích bài viết (FR-19 / UC-19). Toggle: nếu chưa thích → thêm
-/// PostLike + tăng LikesCount; nếu đã thích → xóa + giảm. Cặp (PostId, UserId)
+/// Thích / bỏ thích bài viết (FR-19 / UC-19). Toggle: nếu chưa thích -> thêm
+/// PostLike + tăng LikesCount; nếu đã thích -> xóa + giảm. Cặp (PostId, UserId)
 /// được bảo vệ unique index ở tầng DB nên không thể like trùng kể cả race condition.
-/// UC-19 đề cập Notification Service (đang ngoài phạm vi — sẽ gửi thông báo ở phiên sau).
+/// UC-19 đề cập Notification Service (đang ngoài phạm vi - sẽ gửi thông báo ở phiên sau).
 /// </summary>
 public class TogglePostLikeCommandHandler : IRequestHandler<TogglePostLikeCommand, ResponseModel<ToggleLikeResult>>
 {
@@ -121,7 +121,7 @@ public class TogglePostLikeCommandHandler : IRequestHandler<TogglePostLikeComman
         await _notifier.NotifyPostAsync(post.Id, "post-like-changed",
             new { postId = post.Id, isLiked, likesCount = result.LikesCount }, cancellationToken);
 
-        // Thông báo cho tác giả bài viết khi được like (UC-19, FR-29) — bỏ qua like lại của chính tác giả
+        // Thông báo cho tác giả bài viết khi được like (UC-19, FR-29) - bỏ qua like lại của chính tác giả
         if (isLiked && post.AuthorId is { } postAuthorId && postAuthorId != userId)
         {
             await _notificationClient.SendAsync(new NotificationOutbound

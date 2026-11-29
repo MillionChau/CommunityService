@@ -23,7 +23,7 @@ public class SharePostCommandValidator : AbstractValidator<SharePostCommand>
 /// <summary>
 /// Chia sẻ bài viết (FR-22 / UC-22): tăng SharesCount và trả về đường link chia sẻ
 /// để client copy hoặc đẩy lên mạng xã hội. Cho phép cả Guest (theo ma trận quyền
-/// SRS: Guest / User) — nhưng Guest không đăng nhập thì link vẫn hoạt động bình thường.
+/// SRS: Guest / User) - nhưng Guest không đăng nhập thì link vẫn hoạt động bình thường.
 /// </summary>
 public class SharePostCommandHandler : IRequestHandler<SharePostCommand, ResponseModel<SharePostResult>>
 {
@@ -68,7 +68,7 @@ public class SharePostCommandHandler : IRequestHandler<SharePostCommand, Respons
         await _notifier.NotifyPostAsync(post.Id, "post-shared",
             new { postId = post.Id, sharesCount = result.SharesCount }, cancellationToken);
 
-        // Thông báo cho tác giả (FR-22 + UC-19) — chỉ khi người share khác tác giả và đã đăng nhập
+        // Thông báo cho tác giả (FR-22 + UC-19) - chỉ khi người share khác tác giả và đã đăng nhập
         if (_currentUser.IsAuthenticated
             && _currentUser.UserId is { } sharerId
             && post.AuthorId is { } postAuthorId
