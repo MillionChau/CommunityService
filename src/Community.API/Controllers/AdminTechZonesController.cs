@@ -13,7 +13,7 @@ namespace Community.API.Controllers;
 
 [ApiController]
 [Route("api/admin/techzones")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class AdminTechZonesController : ApiControllerBase
 {
     /// <summary>

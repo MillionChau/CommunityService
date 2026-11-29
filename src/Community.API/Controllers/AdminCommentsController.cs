@@ -12,7 +12,7 @@ namespace Community.API.Controllers;
 
 [ApiController]
 [Route("api/admin/comments")]
-[Authorize]
+[Authorize(Roles = "Admin,Moderator")]
 public class AdminCommentsController : ApiControllerBase
 {
     /// <summary>
@@ -63,9 +63,10 @@ public class AdminCommentsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa bình luận vi phạm khỏi hệ thống (UC-61).
+    /// Xóa bình luận vi phạm khỏi hệ thống (UC-61) — chỉ Admin.
     /// </summary>
     [HttpDelete("{id:guid}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ResponseModel<bool>>> Delete(Guid id, CancellationToken cancellationToken)
     {
         var result = await Mediator.Send(new DeleteCommentCommand { Id = id }, cancellationToken);

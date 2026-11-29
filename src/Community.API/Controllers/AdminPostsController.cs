@@ -12,7 +12,7 @@ namespace Community.API.Controllers;
 
 [ApiController]
 [Route("api/admin/posts")]
-[Authorize]
+[Authorize(Roles = "Admin,Moderator")]
 public class AdminPostsController : ApiControllerBase
 {
     /// <summary>
@@ -63,9 +63,10 @@ public class AdminPostsController : ApiControllerBase
     }
 
     /// <summary>
-    /// Xóa bài viết vi phạm (UC-56) — xóa bài viết khỏi hệ thống.
+    /// Xóa bài viết vi phạm (UC-56) — xóa bài viết khỏi hệ thống (chỉ Admin).
     /// </summary>
     [HttpDelete("{id:guid}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ResponseModel<bool>>> Delete(Guid id, CancellationToken cancellationToken)
     {
         var result = await Mediator.Send(new DeletePostCommand { Id = id }, cancellationToken);
