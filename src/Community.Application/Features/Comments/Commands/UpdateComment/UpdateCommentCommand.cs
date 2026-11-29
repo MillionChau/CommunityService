@@ -34,15 +34,18 @@ public class UpdateCommentCommandHandler : IRequestHandler<UpdateCommentCommand,
     private readonly ICommentRepository _commentRepository;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICurrentUserService _currentUser;
+    private readonly IContentModerationService? _moderation;
 
     public UpdateCommentCommandHandler(
         ICommentRepository commentRepository,
         IUnitOfWork unitOfWork,
-        ICurrentUserService currentUser)
+        ICurrentUserService currentUser,
+        IContentModerationService? moderation = null)
     {
         _commentRepository = commentRepository;
         _unitOfWork = unitOfWork;
         _currentUser = currentUser;
+        _moderation = moderation;
     }
 
     public async Task<ResponseModel<bool>> Handle(UpdateCommentCommand request, CancellationToken cancellationToken)
@@ -56,6 +59,13 @@ public class UpdateCommentCommandHandler : IRequestHandler<UpdateCommentCommand,
 
         if (comment.AuthorId != _currentUser.UserId)
             throw new ForbiddenException("Chỉ tác giả mới có quyền chỉnh sửa bình luận này.");
+
+        if (_moderation != null)
+        {
+            var modResult = await _moderation.CheckAsync(request.Content, "comment", cancellationToken);
+            if (!modResult.IsValid)
+                return ResponseModel<bool>.Error(modResult.Reason ?? "Nội dung bình luận vi phạm tiêu chuẩn cộng đồng.");
+        }
 
         comment.Content = request.Content.Trim();
         comment.ModifiedDate = DateTime.UtcNow;

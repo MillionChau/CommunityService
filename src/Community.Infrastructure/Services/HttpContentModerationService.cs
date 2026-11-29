@@ -31,6 +31,12 @@ public class HttpContentModerationService : IContentModerationService
         _httpClient.BaseAddress = new Uri(baseUrl);
         var timeoutSeconds = configuration.GetValue<int>("QualityService:TimeoutSeconds", 15);
         _httpClient.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
+
+        var apiKey = configuration["QualityService:ApiKey"] ?? configuration["NotificationService:ApiKey"];
+        if (!string.IsNullOrWhiteSpace(apiKey))
+        {
+            _httpClient.DefaultRequestHeaders.TryAddWithoutValidation("X-Api-Key", apiKey);
+        }
     }
 
     public Task<ModerationResult> CheckAsync(string content, CancellationToken cancellationToken = default)
