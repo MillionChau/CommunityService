@@ -10,10 +10,6 @@ public static class CommunityDataSeeder
     {
         try
         {
-            // Author GUIDs khớp với IdentityDataSeeder
-            var adminAuthorId = Guid.Parse("00000000-0000-0000-0000-000000000001");
-            var devAuthorId = Guid.Parse("00000000-0000-0000-0000-000000000002");
-
             // 1. TechZones
             var tzDotnetId = Guid.Parse("a1111111-1111-1111-1111-111111111111");
             var tzPythonId = Guid.Parse("a2222222-2222-2222-2222-222222222222");
@@ -105,7 +101,6 @@ public static class CommunityDataSeeder
 
                 await context.TechZones.AddRangeAsync(techZones);
                 await context.SaveChangesAsync();
-            }
             }
         }
         catch (Exception ex)
