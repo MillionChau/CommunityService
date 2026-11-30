@@ -139,6 +139,11 @@ public class CreatePostCommandHandler : IRequestHandler<CreatePostCommand, Respo
         // Kiểm duyệt nội dung tự động (UC-15: Quality Service kiểm duyệt trước khi hiển thị)
         var moderation = await _moderation.CheckAsync(content, cancellationToken);
         var isFlagged = !moderation.IsValid;
+        if (isFlagged)
+        {
+            Console.WriteLine(
+                $"[QUALITY_ABUSE] user=@{_currentUser.UserName ?? "unknown"} authorId={authorId} type=post toxicity={moderation.Toxicity} score={moderation.QualityScore} reason={moderation.Reason ?? "Flagged"}");
+        }
         var status = isFlagged ? (int)ContentStatus.Hidden : (int)ContentStatus.Published;
         var isApproved = isFlagged ? 0 : 1;
 
