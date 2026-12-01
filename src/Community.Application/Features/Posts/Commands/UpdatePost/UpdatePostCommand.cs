@@ -1,4 +1,5 @@
 using Community.Application.Common.Exceptions;
+using Community.Application.Common.Helpers;
 using Community.Application.Common.Models;
 using Community.Application.Interfaces;
 using Community.Domain.Contracts;
@@ -23,7 +24,8 @@ public class UpdatePostCommandValidator : AbstractValidator<UpdatePostCommand>
         RuleFor(x => x.Id).NotEmpty().WithMessage("PostId is required.");
         RuleFor(x => x.Content)
             .NotEmpty().WithMessage("Content is required.")
-            .MaximumLength(2000).WithMessage("Content must not exceed 2000 characters.");
+            .MaximumLength(ContentLimits.PostContentMaxLength)
+            .WithMessage($"Content must not exceed {ContentLimits.PostContentMaxLength} characters.");
     }
 }
 

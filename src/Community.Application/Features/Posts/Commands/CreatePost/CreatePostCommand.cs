@@ -36,8 +36,8 @@ public class CreatePostCommandValidator : AbstractValidator<CreatePostCommand>
             .WithMessage("Content is required when publishing a post.");
 
         RuleFor(v => v.Content)
-            .MaximumLength(2000)
-            .WithMessage("Content must not exceed 2000 characters.");
+            .MaximumLength(ContentLimits.PostContentMaxLength)
+            .WithMessage($"Content must not exceed {ContentLimits.PostContentMaxLength} characters.");
 
         RuleFor(v => v.Tags)
             .MaximumLength(500)
