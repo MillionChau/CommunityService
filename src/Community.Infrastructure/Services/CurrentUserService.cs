@@ -41,4 +41,7 @@ public class CurrentUserService : ICurrentUserService
         string.Equals(Role, "Admin", StringComparison.OrdinalIgnoreCase)
         || string.Equals(UserName, "admin", StringComparison.OrdinalIgnoreCase)
         || string.Equals(UserName, "postman_user", StringComparison.OrdinalIgnoreCase);
+
+    public bool IsModeratorOrAdmin =>
+        IsAdmin || string.Equals(Role, "Moderator", StringComparison.OrdinalIgnoreCase);
 }

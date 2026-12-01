@@ -100,6 +100,8 @@ public class CreateCommentCommandHandler : IRequestHandler<CreateCommentCommand,
             {
                 isFlagged = true;
                 moderationReason = moderation.Reason;
+                Console.WriteLine(
+                    $"[QUALITY_ABUSE] user=@{_currentUser.UserName ?? "unknown"} authorId={authorId} type=comment toxicity={moderation.Toxicity} score={moderation.QualityScore} reason={moderation.Reason ?? "Flagged"}");
             }
         }
 

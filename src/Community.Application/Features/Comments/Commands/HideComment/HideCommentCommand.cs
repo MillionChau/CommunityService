@@ -50,7 +50,7 @@ public class HideCommentCommandHandler : IRequestHandler<HideCommentCommand, Res
 
     public async Task<ResponseModel<bool>> Handle(HideCommentCommand request, CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAuthenticated || !_currentUser.IsAdmin)
+        if (!_currentUser.IsAuthenticated || (!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
             throw new ForbiddenException("Only administrators can hide comments.");
 
         var comment = await _commentRepository.GetByIdAsync(request.Id, cancellationToken);

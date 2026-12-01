@@ -64,7 +64,7 @@ public class ReviewCommentReportCommandHandler : IRequestHandler<ReviewCommentRe
 
     public async Task<ResponseModel<bool>> Handle(ReviewCommentReportCommand request, CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAdmin)
+        if ((!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
             throw new UnauthorizedAccessException("Only administrators can review reports.");
 
         var report = await _commentReportRepository.GetByIdAsync(request.ReportId, cancellationToken);

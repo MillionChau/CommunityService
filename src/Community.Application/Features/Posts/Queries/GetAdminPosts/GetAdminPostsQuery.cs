@@ -56,8 +56,8 @@ public class GetAdminPostsQueryHandler : IRequestHandler<GetAdminPostsQuery, Res
     public async Task<ResponseModel<PagedResponse<PostDto>>> Handle(GetAdminPostsQuery request,
         CancellationToken cancellationToken)
     {
-        if (!_currentUser.IsAuthenticated || !_currentUser.IsAdmin)
-            throw new ForbiddenException("Only administrators can access admin posts management.");
+        if (!_currentUser.IsAuthenticated || (!_currentUser.IsAdmin && !string.Equals(_currentUser.Role, "Moderator", StringComparison.OrdinalIgnoreCase)))
+            throw new ForbiddenException("Only administrators or moderators can access admin posts management.");
 
         var query = _postRepository.GetByExpression(cancellationToken: cancellationToken);
 
